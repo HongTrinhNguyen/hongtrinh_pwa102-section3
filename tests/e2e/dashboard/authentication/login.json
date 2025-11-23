@@ -1,0 +1,32 @@
+{
+    "common":{
+        "suite_config": {
+             "username":  "pwa_student"
+        },
+        "case_config":{}
+    },
+    "by_env": {
+        "dev": {
+            "suite_config": {},
+            "case_config": {
+                "LOGIN_001": {
+                    "password": "5fNDeu^z@Fr$52Xj7ZoC9nlO"
+                },
+                "LOGIN_002": {
+                    "password": "5fNDeu^z@Fr"
+                }                
+            }
+        },
+        "prod": {
+            "suite_config": {},
+            "case_config": {
+                 "LOGIN_001": {
+                    "password": "e9mmPlqvT0D07bSLHydmijTn"
+                },
+                "LOGIN_002": {
+                    " password": "e9mmPlqvT0"
+                }  
+            }
+        }
+    }
+}
