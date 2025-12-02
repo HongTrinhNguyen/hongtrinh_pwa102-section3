@@ -18,9 +18,10 @@ import merge from "lodash.merge";
  * @throws if config file or required config not found
  */
 export function loadMergedConfig(testFilePath: string, caseId: string, env: string): any {
-    const testDir = path.dirname(testFilePath);
-    const testBase = path.basename(testFilePath, '.spec.ts');
+    const testDir = path.dirname(testFilePath);   
+    const testBase = path.basename(testFilePath, '.spec.ts');  
     const jsonFile = path.join(testDir, `${testBase}.json`);
+
     if (!fs.existsSync(jsonFile)) {
         throw new Error(`Config file not found: ${jsonFile}`);
     }
@@ -30,9 +31,22 @@ export function loadMergedConfig(testFilePath: string, caseId: string, env: stri
     } catch (e) {
         throw new Error(`Failed to parse config file ${jsonFile}: ${(e as Error).message}`);
     }
+
+    //read global file
+    const globalFilePath  = './src/data/global.ts';
+    const configGlobal = JSON.parse(fs.readFileSync(jsonFile, 'utf-8'));
     // Helper to safely get nested config
     const get = (obj: any, ...keys: string[]) => keys.reduce((o, k) => (o && o[k] !== undefined ? o[k] : undefined), obj);
     const merged = {};
+   
+
+    // Get gloabl config
+    const globalCommon = get (configGlobal, 'common', 'suite_config');
+    merge(merged, globalCommon || {});
+
+    const globalEnv = get(configGlobal, 'by_env',env, 'suite_config');
+    merge(merged, globalEnv || {});
+
     // Merge order: lowest priority first
     // 1. common.suite_config
     const commonSuite = get(configRaw, 'common', 'suite_config') || {};
@@ -53,8 +67,8 @@ export function loadMergedConfig(testFilePath: string, caseId: string, env: stri
     const envCase = get(configRaw, 'by_env', env, 'case_config', caseId) || {};
     console.log("🚀 ~ loadMergedConfig ~ envCase:", envCase)
     merge(merged, envCase || {});
-
     
+     console.log("🚀 ~ loadMergedConfig ~ merged:", merged)
 
     // If nothing was merged, throw
     if (Object.keys(merged).length === 0) {

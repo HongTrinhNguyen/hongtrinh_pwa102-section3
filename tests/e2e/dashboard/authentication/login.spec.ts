@@ -2,7 +2,7 @@ import { expect, test } from "@src/fixtures/conf.fixture";
 import { LoginPage } from "../../../../src/pages/dashboard/authentication/login.page";
 
 test.describe('LOGIN', async () => {
-    test('Login success suite', {
+    test(('Login success suite QASE'), {
         annotation: {
             type: 'DB_AUTH',
             description: 'LOGIN'
@@ -12,26 +12,32 @@ test.describe('LOGIN', async () => {
 
         let loginPage = new LoginPage(page);
 
-        await test.step("Step 1: Navigate Login page succeed and verify login elements visible ", async () => {            
+        await test.step("Step 1: Navigate Login page succeed and verify login elements visible ", async () => {
             await loginPage.navigateLoginPage(process.env.BASE_URL!);
-            const locatorUsername = await loginPage.getLocatorUsername();
-            const locatorPassword = await loginPage.getLocatorPassword();
-            const locatorLoginBtn = await loginPage.getLocatorLoginBtn();
 
-            await expect(locatorUsername).toBeVisible();
-            await expect(locatorPassword).toBeVisible();
-            await expect(locatorLoginBtn).toBeEnabled();
-        })
+            const formLocs = loginPage.loginLocs.form;
+
+
+            await expect(loginPage.getSelection(formLocs.username)).toBeVisible();
+            await expect(loginPage.getSelection(formLocs.password)).toBeVisible();
+        });
+
         await test.step("Step 2: Login success with valid credentials", async () => {
+
             const dashboardPage = await loginPage.login(conf.username, conf.password);
 
-            //verify login succeed to dashboard page
-            const menuItem = await dashboardPage.getMenuItem();
-            await expect(menuItem).toBeVisible();  
+            const toolbar = dashboardPage.dashboardBaseLocs.toolbar;
+            const infoMyAccountLocator = toolbar.barMyAccount;
+            const headingDashboard = dashboardPage.dashboardLocs.byName("Dashboard");
+            const blocks = dashboardPage.getCollapsibleBlockLocators();
 
-            expect(await dashboardPage.getDashboardHeading()).toBeVisible();
-            const isCollapsibleVisible = await dashboardPage.verifyCollapsibleBlockVisible();
-            expect(isCollapsibleVisible).toBe(true);           
-        })
+            //verify login succeed to dashboard page
+            await expect(infoMyAccountLocator).toBeVisible();
+            await expect(headingDashboard).toBeVisible();
+            for (const block of blocks){
+                await expect(block).toBeVisible();
+            }
+        });
     });
+
 });

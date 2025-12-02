@@ -1,5 +1,23 @@
 {
-    "username": "",
-    "password": "admin@123",
-    "decimal": 2
+    "common":{
+        "suite_config": {
+            "name": "Global_name",
+            "username":  "trinh_global_suit@gmail.com"
+        },
+        "case_config":{}
+    },
+    "by_env": {
+        "dev": {
+            "suite_config": {
+                "address": "Ha Noi",
+                "username": "trinh_global_suit_env@gmail.com"
+            }
+        },
+        "prod": {
+            "suite_config": {
+                "address": "Ha Noi prod",
+                "username": "trinh_global_suit_env_prod@gmail.com"
+            }
+        }
+    }
 }

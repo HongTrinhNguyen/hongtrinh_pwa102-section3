@@ -5,5 +5,9 @@ export class BasePage {
 
     constructor( page: Page){
         this.page = page;
+    }   
+    
+    getSelection (selector: string) {
+        return this.page.locator(selector);
     }
 }

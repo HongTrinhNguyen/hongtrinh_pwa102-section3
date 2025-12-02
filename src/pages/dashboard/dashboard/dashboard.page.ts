@@ -1,30 +1,28 @@
-import { Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
+import { DashboardBasePage } from "../dashboard-base.page";
 
-export class DashboardPage {
+export class DashboardPage extends DashboardBasePage {
 
-    constructor(private page: Page) {
-        this.page = page;
+
+    constructor(page: Page) {
+        super(page);
     }
 
-    async getMenuItem(){
-        return this.page.getByRole('menuitem', { name: 'Howdy, PWA Student' })
+    get dashboardLocs() {
+        return {
+            // headingDashboard: this.page.getByRole('heading', { name: 'Dashboard' }),
+            // collapsibleBlocks: {
+            //     siteHealthStatus: "",
+            //     activity: "",
+            //     atAGlance: "",
+            //     wordPressEventAndNews: "",
+            //     quickDraft: ""
+            // },
+            byName: (name: string) => this.page.getByRole('heading', { name: `${name}` })
+        }
     }
-
-    async getDashboardHeading(){
-        return this.page.getByRole('heading', { name: 'Dashboard' });
-    }
-
-    async verifyCollapsibleBlockVisible(): Promise<boolean> {
+    getCollapsibleBlockLocators() {
         const headings = ['Activity', 'At a Glance', 'Site Health Status'];
-
-            let isVisible = true;
-            for (const heading of headings) {
-                isVisible = await this.page.getByRole('heading', { name: heading }).isVisible();
-                if (isVisible === false){
-                    console.error('Error verifying dashboard collapsible block:', heading);
-                    return isVisible;
-                }                    
-            }
-            return isVisible;
+        return headings.map(heading => this.dashboardLocs.byName(heading));
     }
 }
