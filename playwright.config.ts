@@ -3,8 +3,10 @@ import dotenv from 'dotenv';
 import path from 'path';
 
 const env = process.env.ENV || 'dev';
-dotenv.config({ path: path.resolve(__dirname, `.env.${env}`) });
+console.log(env);
 
+dotenv.config({ path: path.resolve(__dirname, `.env.${env}`) });
+console.log(process.env.CI_REPORT_BASE_URL);
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -21,23 +23,30 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['html'],
+    ['list'],
+    // [
+    //   'playwright-qase-reporter',
+    //   {
+    //     mode: 'testops', //or 'off' when develop local
+    //     debug: false,
+    //     testops: {
+    //       api: {
+    //         token: process.env.QASE_TOKEN,
+    //       },
+    //       project: process.env.QASE_PROJECT,
+    //       uploadAttachments: true,
+    //       run: {
+    //         complete: true, // auto run after finish running
+    //       },
+    //     },
+    //   },
+    // ],    
     [
-      'playwright-qase-reporter',
-      {
-        mode: 'testops', //or 'off' when develop local
-        debug: false,
-        testops: {
-          api: {
-            token: process.env.QASE_TOKEN,
-          },
-          project: process.env.QASE_PROJECT,
-          uploadAttachments: true,
-          run: {
-            complete: true, // auto run after finish running
-          },
-        },
-      },
-    ],
+    './src/utils/full-discord-reporter.ts',
+    {
+      webhookUrl: process.env.DISCORD_WEBHOOK_URL,
+    },
+  ],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
